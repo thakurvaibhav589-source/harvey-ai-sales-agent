@@ -8,7 +8,7 @@
 | Embedding model | `sentence-transformers/all-MiniLM-L6-v2` (cached locally) | Apache License 2.0 | [Model card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) and its [LICENSE file](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/blob/main/LICENSE). |
 | Inference runtime | Ollama 0.40.22, local desktop installation | MIT | [Ollama source license](https://github.com/ollama/ollama/blob/main/LICENSE). |
 
-?Open weight? is not itself a license. These findings record the specific repositories/distribution declaring Apache-2.0; they are not a legal opinion about training data, third-party datasets, output rights, export controls, or every future model tag. Recheck the pinned manifest and notices before redistributing the downloaded quantization.
+“Open weight” is not itself a license. These findings record the specific repositories/distribution declaring Apache-2.0; they are not a legal opinion about training data, third-party datasets, output rights, export controls, or every future model tag. Recheck the pinned manifest and notices before redistributing the downloaded quantization.
 
 ## Installed direct dependencies
 

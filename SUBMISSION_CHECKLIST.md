@@ -38,7 +38,7 @@ Statuses: DONE = completed and evidenced; PENDING = not yet completed; NOT VERIF
 | Item | Status | Evidence |
 |------|--------|----------|
 | Focused tests: 212 passed | DONE | `TEST_REPORT.md`, `TEST_EVIDENCE.md` |
-| Full suite: 3,871 passed, 224 skipped, 2 failed | DONE | Symlink failures are Windows privilege issues, not application logic |
+| Full suite: **3,878 passed, 224 skipped, 0 failed** | DONE | Latest result supplied for this review; no test run performed during documentation review |
 | Eight workflow functional checks | DONE | `OFFLINE_ACCEPTANCE_RESULTS.md` — all PASS with real Qwen3 |
 | Browser smoke test | DONE | Chrome, eight sections, no JS errors |
 | Full OS-level disconnected acceptance | NOT VERIFIED | External probe returned `connected` despite verified outbound block rules; Windows Firewall enforcement not confirmed on this host |
@@ -55,10 +55,9 @@ Statuses: DONE = completed and evidenced; PENDING = not yet completed; NOT VERIF
 ## Known Limitations (Honestly Disclosed)
 
 1. Full OS-level disconnected acceptance is **NOT VERIFIED**. The Windows Firewall outbound block rules were created and verified active, yet the external socket probe still returned `connected`. All temporary rules were removed and profile states restored.
-2. The full repository suite was not rerun after the final frontend change; focused tests were rerun instead.
-3. Live OSM discovery was not tested in the final review.
-4. Two full-suite test failures are Windows symlink-privilege issues (`WinError 1314`), not application logic failures.
-5. Paid LLM API cost is $0, but local hardware, electricity, storage, and maintenance are not zero-cost.
+2. Live OSM discovery was not tested in the final review.
+3. An earlier 12 Dec full-suite run had two Windows symlink-privilege failures (`WinError 1314`); the latest supplied result is clean.
+4. Paid LLM API cost is $0, but local hardware, electricity, storage, and maintenance are not zero-cost.
 
 ## Sign-off
 

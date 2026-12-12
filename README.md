@@ -16,11 +16,11 @@ python -c "from sentence_transformers import SentenceTransformer; SentenceTransf
 python -m meridian.cli
 ```
 
-The `meridian` command opens the application at <http://127.0.0.1:8765/>. It listens on localhost only. To start without launching a browser, use `python -m meridian.cli --no-browser`. On macOS/Linux, use `.venv/bin/activate` and the same Python commands.
+`python -m meridian.cli` opens the application at <http://127.0.0.1:8765/>. It listens on localhost only. To start without launching a browser, use `python -m meridian.cli --no-browser`. On macOS/Linux, use `.venv/bin/activate` and the same Python commands.
 
 Meridian's model service accepts only a local Ollama URL. It preflights service and model availability, uses bounded retry for transient local connection failures, and never falls back to a hosted LLM. The app records model, task, duration, provider, retry count and failure state. A missing service or model returns an error. Public web research and OpenStreetMap discovery are separate network operations; they are not represented as offline model work.
 
-The default `qwen3:4b` model is declared Apache-2.0 by its official model card and Ollama registry. On a 12 GB RAM laptop with 4 GB VRAM, Ollama can offload model layers to system RAM/CPU; Meridian recommends the 4B quantized tag for 12?23 GB RAM. Confirm the recommendation in Local AI & logs before pulling the model.
+The default `qwen3:4b` model is declared Apache-2.0 by its official model card and Ollama registry. On a 12 GB RAM laptop with 4 GB VRAM, Ollama can offload model layers to system RAM/CPU; Meridian recommends the 4B quantized tag for 12–23 GB RAM. Confirm the recommendation in Local AI & logs before pulling the model.
 
 ## Workflow
 

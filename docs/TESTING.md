@@ -1,6 +1,6 @@
 # Meridian Testing and Verification
 
-Verification date: 12 December 2026. Test data for end-to-end runs was kept in isolated temporary SQLite databases; the persistent project database was not reset or used for destructive tests.
+Verification date: 13 December 2026. Test data for end-to-end runs was kept in isolated temporary SQLite databases; the persistent project database was not reset or used for destructive tests.
 
 ## Automated checks
 
@@ -8,7 +8,7 @@ Verification date: 12 December 2026. Test data for end-to-end runs was kept in i
 - Latest focused result after the company-switch race fix: **212 passed in 40.79 seconds**.
 - Python compilation: passed for meridian and tests.
 - git diff --check: passed (Git printed only line-ending normalization notices).
-- Full repository suite: the previously completed run reported **3,871 passed, 224 skipped, 2 failed**. The two failures were Windows symlink privilege failures (WinError 1314) in tests/test_connect.py::test_desktop_symlink_is_left_alone and tests/test_sending_mode.py::test_the_writer_keeps_a_symlinked_config_a_symlink. The full suite was not rerun after the final JavaScript-only change.
+- Full repository suite (latest submission result supplied for this review): **3,878 passed, 224 skipped, 0 failed**. This documentation review did not rerun the suite. An earlier run reported two Windows symlink privilege failures (WinError 1314); that historical result is superseded by the latest supplied result.
 
 ## Live local AI workflow check
 
@@ -35,11 +35,10 @@ Business profile, ICP, research, buying signals, problems, email, scoring, and r
 
 ## Limitations
 
-- The complete suite's two symlink failures need a Windows environment with symlink privileges to verify cleanly.
-- The full suite was not repeated after the final frontend change because the previous run took substantially longer; focused tests were rerun.
+- An earlier full-suite run had two symlink failures under the then-current Windows account; the latest supplied result is clean.
 - Live OSM discovery was not tested in this final review.
 - Website collection depends on a real public site, network access, robots.txt policy, and site availability. example.com is a QA target, not a prospect or customer.
 
 ## Current compliance evidence
 
-See [TEST_REPORT.md](../TEST_REPORT.md), [offline method](../OFFLINE_ACCEPTANCE_TEST.md), and [dated offline results](../OFFLINE_ACCEPTANCE_RESULTS.md). The offline runner uses temporary synthetic data and requires true executable-scoped firewall isolation in addition to its process DNS/socket guard. The report lists all eight workflow outcomes individually; do not count the earlier online browser check or process guard by itself as a complete disconnected test. The full test suite has two Windows symlink-privilege failures documented in TEST_REPORT.md.
+See [TEST_REPORT.md](../TEST_REPORT.md), [offline method](../OFFLINE_ACCEPTANCE_TEST.md), and [dated offline results](../OFFLINE_ACCEPTANCE_RESULTS.md). The offline runner uses temporary synthetic data and requires true executable-scoped firewall isolation in addition to its process DNS/socket guard. The report lists all eight workflow outcomes individually; do not count the earlier online browser check or process guard by itself as a complete disconnected test. The latest supplied full-suite result is 3,878 passed, 224 skipped, 0 failed; the earlier symlink-privilege result is historical.

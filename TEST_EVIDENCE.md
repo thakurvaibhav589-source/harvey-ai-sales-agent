@@ -8,8 +8,8 @@ All results are dated and sourced from existing project reports. Nothing is fabr
 | Suite | Result | Date | Notes |
 |-------|--------|------|-------|
 | Focused Meridian and discovery suites (`tests/test_meridian.py`, `tests/test_discover.py`) | 212 passed | 12 Dec 2026 | 46.02 seconds |
-| Full repository suite | 3,871 passed, 224 skipped, 2 failed | 12 Dec 2026 | 554.79 seconds |
-| Full repository symlink failures | 2 failed | 12 Dec 2026 | Windows `WinError 1314` — account lacks symlink privilege: `tests/test_connect.py::test_desktop_symlink_is_left_alone`, `tests/test_sending_mode.py::test_the_writer_keeps_a_symlinked_config_a_symlink` |
+| Full repository suite (latest submission result) | **3,878 passed, 224 skipped, 0 failed** | 13 Dec 2026 | User-supplied latest result; no test run performed during this documentation review |
+| Historical full-repository symlink failures | 2 failed | 12 Dec 2026 | Superseded historical run: Windows `WinError 1314` — account lacked symlink privilege |
 | Python compilation | Passed | 12 Dec 2026 | Meridian, focused tests, offline acceptance runner |
 | `git diff --check` | Passed | 12 Dec 2026 | Line-ending normalization notices only |
 
@@ -64,9 +64,9 @@ All eight workflows completed with real local Ollama `qwen3:4b` inference on syn
 ## Known Limitations
 
 - Full OS-level disconnected acceptance is **NOT VERIFIED**. The external probe returned `connected` despite verified temporary outbound block rules. This is an observed Windows Firewall engine behaviour on this host, not a claimed defect.
-- Full repository suite was not rerun after the final JavaScript change (focused tests were rerun instead).
+- An earlier 12 Dec full-suite run had two Windows symlink-privilege failures (`WinError 1314`); the latest supplied result is clean.
 - Live OSM discovery was not tested in the final review.
-- Two full-suite test failures are Windows symlink-privilege issues (`WinError 1314`), not application logic failures.
+- The earlier 12 Dec symlink-privilege failures are historical; the latest supplied full-suite result is clean.
 - The demo video and GitHub repository submission are pending.
 
 ## Environment

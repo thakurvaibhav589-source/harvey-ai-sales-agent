@@ -1,11 +1,11 @@
 # Meridian Test and Verification Report
 
-Report date: 12 December 2026. All checks ran in the standalone Meridian checkout.
+Report date: 13 December 2026. All checks ran in the standalone Meridian checkout unless explicitly identified as the user-supplied latest result.
 
 ## Automated tests
 
 - Focused Meridian and discovery suites after queue/error-handling and acceptance updates: **212 passed in 46.02 seconds** (latest run). Python compilation passed for Meridian, its focused tests, and the offline acceptance runner.
-- Full repository suite: **3,871 passed, 224 skipped, 2 failed** in 554.79 seconds. Both failures were existing symbolic-link tests that failed before exercising project logic because this Windows account lacks symlink privilege (`WinError 1314`): `tests/test_connect.py::test_desktop_symlink_is_left_alone` and `tests/test_sending_mode.py::test_the_writer_keeps_a_symlinked_config_a_symlink`. The full run predates the final JavaScript company-switch race fix; focused tests were rerun after that change.
+- Full repository suite (latest submission result supplied for this review): **3,878 passed, 224 skipped, 0 failed**. This documentation review did not rerun the suite. An earlier 12 Dec run had two Windows symlink-privilege failures; that historical result is superseded by the latest supplied result.
 - Python compilation passed for `meridian`, its focused tests, and the offline acceptance runner. `git diff --check` passed.
 - Node and Playwright's bundled Chromium are unavailable. Installed Chrome was used for the final browser smoke test: all eight navigation sections, delayed company switching, refresh restoration, and desktop/mobile widths passed with no JavaScript errors. A local status request was cancelled by the deliberate full-page refresh.
 
