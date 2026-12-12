@@ -47,10 +47,10 @@ Statuses: DONE = completed and evidenced; PENDING = not yet completed; NOT VERIF
 
 | Item | Status | Notes |
 |------|--------|-------|
-| GitHub repository | PENDING | Origin remains `https://github.com/ethanplusai/harvey.git`; not yet pushed |
-| Screen-recorded demo (5–10 min) | PENDING | Not yet recorded |
-| Submission links | PENDING | GitHub repo and demo video links not yet available |
-| Version consistency (GitHub ↔ demo) | PENDING | Cannot verify until repo and demo exist |
+| GitHub repository | DONE | [harvey-ai-sales-agent](https://github.com/thakurvaibhav589-source/harvey-ai-sales-agent); current `origin` remote matches |
+| Screen-recorded demo (5–10 min) | DONE | [Watch Project Demo](https://drive.google.com/file/d/1f6kIJonnmq26D0t19WJ2lMIru5-Al0JZ/view?usp=drive_link); also linked from `README.md` |
+| Submission link | DONE | The GitHub repository is the single submission link; the demo is accessible through the README |
+| Version consistency (GitHub ↔ demo) | NOT VERIFIED | The repository and demo link are available, but the recorded demo contents were not independently compared with the current repository state |
 
 ## Known Limitations (Honestly Disclosed)
 
@@ -63,6 +63,6 @@ Statuses: DONE = completed and evidenced; PENDING = not yet completed; NOT VERIF
 
 - Application code: Not modified during documentation preparation
 - Database: Not modified
-- Git remotes: Unchanged (`https://github.com/ethanplusai/harvey.git`)
+- Git remotes: `origin` is `https://github.com/thakurvaibhav589-source/harvey-ai-sales-agent`; `upstream` is `https://github.com/ethanplusai/harvey.git`
 - No firewall changes made
 - No unverified functionality claimed

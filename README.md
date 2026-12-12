@@ -49,6 +49,10 @@ Copy `.env.example` to `.env` if you need settings. Meridian uses `MERIDIAN_OLLA
 - [Offline acceptance procedure](OFFLINE_ACCEPTANCE_TEST.md)
 - [Latest offline acceptance results](OFFLINE_ACCEPTANCE_RESULTS.md)
 
+## Demo Video
+
+[Watch Project Demo](https://drive.google.com/file/d/1f6kIJonnmq26D0t19WJ2lMIru5-Al0JZ/view?usp=drive_link)
+
 ## Project identity and attribution
 
 Harvey AI Sales Agent is the submission and repository identity. Meridian is the independent product layer and the actual local dashboard included in this Harvey starting repository; its Python package, launcher, settings, database names, and UI intentionally retain the `meridian` name. It reuses the repository's public-network-safe research transport, SQLite state machinery, and OpenStreetMap discovery code where useful. The existing `sellbird/`, `harvey/`, `LICENSE`, `NOTICE`, and upstream docs remain in the checkout. The original upstream license applies to copied code; Meridian changes and additions are distributed within that licensing context. See [Technical documentation](docs/TECHNICAL_DOCUMENTATION.md), [audit](AUDIT_REPORT.md), [model and dependency licenses](MODEL_AND_DEPENDENCY_LICENSES.md), [hardware guide](HARDWARE_REQUIREMENTS.md), and the [offline acceptance procedure](OFFLINE_ACCEPTANCE_TEST.md).
