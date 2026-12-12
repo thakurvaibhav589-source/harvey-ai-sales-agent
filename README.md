@@ -1,258 +1,68 @@
-<p align="center">
-  <a href="https://sellbird.ai">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/brand/sellbird-wordmark-white.svg">
-      <img src="docs/brand/sellbird-wordmark.svg" alt="Sellbird" width="300">
-    </picture>
-  </a>
-</p>
+# Meridian
 
-<p align="center"><strong>The open-source outreach platform that lives inside your agent, on your Claude or ChatGPT plan.</strong></p>
+**Meridian is a local-first, multi-product AI sales intelligence workspace.** It takes you from business context and product-specific customer profiles through prospect discovery, sourced research, explainable prioritization, tailored outreach, and reply classification. The standalone dashboard opens directly in your browser; it does not expose Sellbird's developer UI or API documentation.
 
-<p align="center">
-Sellbird finds companies that need what you sell, finds the person who decides, checks their email address, writes each one a personal cold email, sends it and handles the replies.
-It runs on your own machine, and by default nothing goes out until you approve it.
-</p>
+## Start the Meridian dashboard
 
-<p align="center">
-  <a href="https://x.com/sellbirdagent"><img alt="Follow @sellbirdagent on X" src="https://img.shields.io/badge/follow-%40sellbirdagent-000000?logo=x&logoColor=white"></a>
-  <a href="https://github.com/ethanplusai/sellbird/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/ethanplusai/sellbird?style=flat&logo=github&label=stars&color=244b62&cacheSeconds=3600"></a>
-  <a href="https://github.com/ethanplusai/sellbird/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/ethanplusai/sellbird/actions/workflows/tests.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-244b62"></a>
-  <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-244b62?logo=python&logoColor=white">
-  <a href="https://sellbird.ai/harvey/"><img alt="Formerly Harvey" src="https://img.shields.io/badge/formerly-Harvey-8aa0ad"></a>
-</p>
+Requirements: Python 3.11+, [Ollama](https://ollama.com/download), and internet access for the initial package/model downloads and optional public business research.
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/303676?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-303676" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/303676?v=2" alt="ethanplusai%2Fsellbird | Trendshift" width="250" height="55"/></a>
-</p>
-
-> **[Harvey is now Sellbird.](https://sellbird.ai/harvey/)** Same project, same history, new name. Already running Harvey? Your setup carries over: see [Upgrading from Harvey](#upgrading-from-harvey).
-
-**New releases, features and the roadmap go out first on X: [follow @sellbirdagent](https://x.com/sellbirdagent).**
-
-Coming soon: a hosted version of Sellbird, at sellbird.ai.
-
-## Inside your agent
-
-New in 0.5: Sellbird lives where you already work, in Claude Code, Claude desktop and Codex. Run `sellbird connect` once (or press **Connect** in the dashboard), then ask your agent **"What needs me?"** or **"What did you do overnight?"**. It answers with a card in the chat: what Sellbird did, what waits for your OK, how each campaign is doing. One click opens the full app beside the chat, already signed in.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/in-claude-dark.png">
-  <img alt="Claude desktop: you ask &quot;What needs me today?&quot;, Claude answers with Sellbird's Today card (people found, emails sent, conversations, what waits for you), and Sellbird's Outbound page is open in the side panel with a draft and the reason that person was picked" src="docs/screenshots/in-claude-light.png">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/in-codex-dark.png">
-  <img alt="Codex: you ask how the Lakewood campaign is doing, Codex answers with Sellbird's campaign card (sent, replied, meetings, one email waiting for you), and Sellbird's Today page is open in the side panel" src="docs/screenshots/in-codex-light.png">
-</picture>
-
-Your agent can read everything, draft, plan and explain. Approving, sending, buying and resuming are always your clicks, in the app. Your agent gets its own key with limited reach, never your dashboard token, and Set up, Your agent logs every call it makes and has a switch that cuts it off. More: [Sellbird inside your agent app](docs/agent-app.md).
-
-## The app
-
-Today, Outbound, Calendar and Numbers each open with one sentence on where things stand. A dock at the bottom holds six places: **Today** (what your agent did and what only you can decide), **Outbound** (drafts waiting for you, replies, campaigns, finding businesses, signals, social), **Inbound** (leads from your site's forms, texts, mentions), **People** (and companies), **Calendar** (week and month, with meetings and scheduled sends) and **Numbers** (charts over time and a found-to-meeting funnel), plus **Set up**. It fits a phone and the narrow side panel of an agent app the same way.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/today-dark.png">
-  <img alt="The Today page: Claude found 3 people in the last day and 4 emails wait for your OK, four headline figures with trends, the last setup step, and what needs you" src="docs/screenshots/today-light.png">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/outbound-dark.png">
-  <img alt="The Outbound page: Claude wrote 4 emails that wait for you, and each draft opens with why that person was picked, then the email, then Approve, which only you can press" src="docs/screenshots/outbound-light.png">
-</picture>
-
-<sub>The demo data is invented: "Bookwell" selling online booking to roofers, dental practices and HVAC shops, on `.example` and `.test` domains.</sub>
-
-## What it does
-
-Sellbird is a pipeline you can run end to end, or stop at any step.
-
-| | What happens | More |
-|---|---|---|
-| **Find companies** | Searches for businesses that match your customer: free on OpenStreetMap, or on a paid source you pick. Every paid search shows its cost before it runs. | [Discovery](docs/signals-and-pipeline.md#1-discover--who-exists) |
-| **Learn why they'd buy** | Reads each company's own website for the buying signals you confirmed, like no online booking, ads running or a role they're hiring for. No model calls, no cost. | [Signals](docs/signals-and-pipeline.md) |
-| **Find who decides** | Finds the owner or manager named on the company's own pages, two people per company at most. | [Enrich](docs/signals-and-pipeline.md#3-enrich--who-decides) |
-| **Check the address** | Learns the company's email pattern and verifies one address. Every address is marked verified, risky, guess or invalid, and only deliverable ones are ever sent to. | [Verify](docs/signals-and-pipeline.md#4-verify--can-you-reach-them) |
-| **Write and send** | Writes a short sequence for each person from what it found, then sends from your Gmail, Microsoft 365 or SMTP mailbox inside your daily limit and their office hours. | [Sending](docs/approval-and-sending.md) |
-| **Handle replies** | Reads every reply, drafts an answer, sets auto-replies aside, honours opt-outs at once, and hands you anything it shouldn't answer alone. | [Dashboard](docs/dashboard.md) |
-
-Only want the list? Stop after verifying and run `sellbird export` for a sequencer-ready CSV of everything it found.
-
-```
-$ sellbird run
-
-============================================================
-Sellbird is online.
-============================================================
-Checking pipeline state...
-Decision: write_campaign (3 new prospects with no drafts)
-  handler   → Elena Park, Harbor Dental Studio     interested, answer drafted
-  handler   → Priya Nair, Highline Roofing         objection, answer drafted
-  writer    → 2-email sequence: Phoenix HVAC hiring a dispatcher
-  outbox    → 5 emails waiting for your approval
-Cycle complete. Sleeping for 15 minutes.
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -e ".[local-ai]"
+ollama pull qwen3:4b
+python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')"
+python -m meridian.cli
 ```
 
-## No model API bill
+The `meridian` command opens the application at <http://127.0.0.1:8765/>. It listens on localhost only. To start without launching a browser, use `python -m meridian.cli --no-browser`. On macOS/Linux, use `.venv/bin/activate` and the same Python commands.
 
-Sellbird thinks through the Claude Code CLI on your Claude Pro or Max plan, or through Codex on a ChatGPT plan. There's no API key and no per-token billing, and Sellbird throttles itself to leave room for your own work.
+Meridian's model service accepts only a local Ollama URL. It preflights service and model availability, uses bounded retry for transient local connection failures, and never falls back to a hosted LLM. The app records model, task, duration, provider, retry count and failure state. A missing service or model returns an error. Public web research and OpenStreetMap discovery are separate network operations; they are not represented as offline model work.
 
-| | |
-|---|---|
-| Claude Pro or Max, or a ChatGPT plan with Codex | the subscription you already have |
-| Finding businesses | **$0** on the default source, or about $0.37 per 1,000 on the cheapest paid one |
-| Reading their websites | **$0**: three HTTP requests each, no model call |
-| Writing and sending | your subscription and a mailbox (about $7 a month for Google Workspace) |
-| Prospecting tools | **None.** No Apollo, ZoomInfo, Clearbit or Clay. |
+The default `qwen3:4b` model is declared Apache-2.0 by its official model card and Ollama registry. On a 12 GB RAM laptop with 4 GB VRAM, Ollama can offload model layers to system RAM/CPU; Meridian recommends the 4B quantized tag for 12?23 GB RAM. Confirm the recommendation in Local AI & logs before pulling the model.
 
-How the loop, the budget and the isolation work: [How Sellbird works](docs/how-it-works.md).
+## Workflow
 
-## Quick start
+1. Save known business information.
+2. Configure two or more products, each with independent value, industries, and problems solved.
+3. Generate and review an ICP for each product.
+4. Discover public business listings, add prospects, or import a CSV with `name`, `company`, and `product_id` columns.
+5. Research a supplied company website or attach an existing source excerpt. Research keeps its URL and verification status. The Synthesize saved research action uses stored excerpts only and works offline.
+6. Review buying signals and potential problems, calculate an explainable deterministic score, and draft product-specific outreach.
+7. Classify a sample reply and review the local execution history.
 
-You need:
+Meridian never claims a prospect fact without evidence. Automatically collected and user-entered evidence remains marked unverified until a person reviews it. Emails are drafts; sending is not enabled in Meridian's product flow.
 
-- **Python 3.11 or newer.** macOS ships 3.9, so run `brew install python@3.13` first if `python3 --version` says so.
-- **Claude Pro or Max** with the CLI signed in (`claude login`), or a **ChatGPT plan with the Codex CLI** ([Codex setup](docs/codex.md)).
-- **A mailbox to send from**, ideally Google Workspace on a separate sending domain. [Microsoft 365](docs/microsoft365.md) and SMTP work too.
-- **Warmup on that mailbox.** We recommend [TrulyInbox](https://trulyinbox.com/?via=sellbird): it warms a new mailbox before cold email and keeps it out of spam after, and Sellbird reads its inbox rate to tell you when you're ready.
-- **An address checker.** Without one, found addresses are guesses and are never sent. We recommend [Reoon](https://www.reoon.com/email-verifier/) for its free tier (600 checks a month), and [ZeroBounce](https://www.zerobounce.net/members/signup) as well if you write to Microsoft 365 or Google Workspace domains.
+## Configuration
 
-Finding businesses and people is free: businesses come from OpenStreetMap, people from each company's own site. When that runs thin, we recommend [DataForSEO](https://app.dataforseo.com/register) for more businesses (about $0.37 per 1,000, $1 free to try) and [Hunter](https://hunter.io/users/sign_up) for the right person at each (25 searches a month free). `sellbird recommended` lists the one service we recommend for each job, and why.
+Copy `.env.example` to `.env` if you need settings. Meridian uses `MERIDIAN_OLLAMA_URL`, `MERIDIAN_MODEL`, `MERIDIAN_DATABASE`, `MERIDIAN_MODEL_TIMEOUT`, `MERIDIAN_MODEL_RETRIES`, `MERIDIAN_RETRY_BACKOFF`, `MERIDIAN_DISCOVERY_DATABASE`, `MERIDIAN_EMBEDDING_MODEL`, and `MERIDIAN_OFFLINE`. The default database is the separate `data/meridian.db`; Sellbird's existing `data/sellbird.db` is not used or migrated by the Meridian launcher. Model and embedding weights are downloaded once and run locally afterwards.
 
-### Let Claude set it up
+## Submission documentation
 
-```bash
-git clone https://github.com/ethanplusai/sellbird.git
-cd sellbird
-claude
-```
+- [Architecture](docs/ARCHITECTURE.md)
+- [Testing and verification](docs/TESTING.md)
+- [Demo script](docs/DEMO_SCRIPT.md)
+- [Costs and dependencies](docs/COST_AND_DEPENDENCIES.md)
+- [Model and dependency license inventory](MODEL_AND_DEPENDENCY_LICENSES.md)
+- [Hardware guide](HARDWARE_REQUIREMENTS.md)
+- [Offline acceptance procedure](OFFLINE_ACCEPTANCE_TEST.md)
+- [Latest offline acceptance results](OFFLINE_ACCEPTANCE_RESULTS.md)
 
-Then say **"set up Sellbird for me"**. The repo's `CLAUDE.md` turns Claude Code into the setup guide: it checks where you are, installs what's missing, asks what it needs and trains Sellbird on your product.
+## Project and attribution
 
-### Or do it yourself
+Meridian is the independent product layer in this Harvey starting repository. It reuses the repository's public-network-safe research transport, SQLite state machinery, and OpenStreetMap discovery code where useful. The existing `sellbird/`, `harvey/`, `LICENSE`, `NOTICE`, and upstream docs remain in the checkout. The original upstream license applies to copied code; Meridian changes and additions are distributed within that licensing context. See [Technical documentation](docs/TECHNICAL_DOCUMENTATION.md), [audit](AUDIT_REPORT.md), [model and dependency licenses](MODEL_AND_DEPENDENCY_LICENSES.md), [hardware guide](HARDWARE_REQUIREMENTS.md), and the [offline acceptance procedure](OFFLINE_ACCEPTANCE_TEST.md).
 
-```bash
-# 1. Install. Use python3.13, not python3: on macOS bare python3 is 3.9.
-python3.13 -m venv .venv && source .venv/bin/activate && pip install -e .
+The upstream project retains its existing recommended-service links for Sellbird users. Meridian does not require these services:
 
-# 2. Add credentials. Every variable is documented inline.
-cp .env.example .env && $EDITOR .env
-
-# 3. Learn your product from your website (writes sellbird.local.yaml).
-sellbird train https://your-company.com
-
-# 4. Confirm what makes a good prospect.
-sellbird signals --confirm free
-
-# 5. Find businesses. The default source is free and needs no account.
-sellbird discover
-
-# 6. Open the dashboard and start the loop.
-sellbird dashboard          # prints a private link to http://127.0.0.1:5555
-sellbird run
-```
-
-On Linux you can also [run it with Docker](docs/docker.md).
-
-### Connect your agent
-
-```bash
-sellbird connect
-```
-
-It finds Claude Code, Claude desktop and Codex on your machine, shows the line it will add to each, and adds them all on one yes. Then ask your agent "Open Sellbird" or "What needs me?":
-
-- **Claude Code** and **Codex** (the CLI and the app): start a new session.
-- **Claude desktop**: quit it completely and open it again. It can open the dashboard in its side panel and show cards in the chat.
-
-Or click **Connect** in the dashboard, under Set up, Your agent: one row per agent, with Connect, Reconnect (when Sellbird has moved) or Remove. It works on macOS and Windows, including the Microsoft Store build of Claude desktop.
-
-`sellbird connect claude-desktop` (or `claude`, `codex`) does just one. `sellbird connect --remove` takes Sellbird out again. Nothing goes into those configs but the command and Sellbird's folder: no key, no token.
-
-ChatGPT and claude.ai in a browser connect from their own servers, so they can't reach Sellbird on your machine. On a ChatGPT plan, use Codex.
-
-## Nothing sends without you
-
-Every outgoing email waits in the Outbox for your approval until you turn on autopilot yourself. Before anything leaves, a pre-send check with no model involved rejects unfilled merge tags, banned phrases, overlong emails, extra links and undeliverable addresses. Autopilot still holds back any email that links to a domain that isn't yours or quotes Sellbird's own instructions. `sellbird sending pause` stops everything at once.
-
-Details: [Approval and sending](docs/approval-and-sending.md) and [Legal and deliverability](docs/deliverability.md).
-
-## Upgrading to 0.5
-
-```bash
-git pull
-pip install -e .
-sellbird connect        # once: adds Sellbird to Claude Code, Claude desktop and Codex
-sellbird dashboard
-```
-
-Your config, data and dashboard sign-in carry over, and nothing needs editing. If you added Sellbird to an agent by hand before, `sellbird connect` shows the change and replaces that entry on your yes, keeping a copy of each settings file. The [changelog](CHANGELOG.md) has the full list, under "Upgrading from 0.3 and 0.4".
-
-## Upgrading from Harvey
-
-Harvey was renamed Sellbird in 0.4.0. Your configuration, data and dashboard sign-in carry over:
-
-```bash
-git pull
-pip install -e .        # once, to get the new `sellbird` command
-sellbird dashboard
-```
-
-- On first run Sellbird renames `harvey.local.yaml` to `sellbird.local.yaml` and `data/harvey.db` (and its log) to `data/sellbird.*`. It never overwrites a file that already exists under the new name, and waits if a Harvey process is still running from the folder. Stop that first.
-- `HARVEY_*` environment variables still work when the `SELLBIRD_*` one isn't set; rename them when convenient.
-- The `harvey` command and `python -m harvey` still work for now and say they moved. They will be removed in a later release.
-- If you edited the tracked `harvey.yaml` directly, `git pull` stops with "your local changes would be overwritten". Run `git stash`, `git pull`, then `git stash pop`. Git carries your edits into `sellbird.yaml`. If it reports a conflict there, keep your lines, delete the conflict markers, and run `git stash drop`. Better still, put your settings in `sellbird.local.yaml`, which git never touches.
-- Docker: the service is now `sellbird`. Run `docker compose down`, `git pull`, `docker compose build`, then `docker compose up -d`. `HARVEY_UID`/`HARVEY_GID` are still read.
-
-Links to `github.com/ethanplusai/harvey` keep working: GitHub redirects them here.
-
-## Where your files live
-
-Your config, knowledge and data live in one home folder. Which one, first match wins:
-
-1. `SELLBIRD_HOME`, if you set it (the Docker image sets it to `/app`).
-2. A checkout: the checkout folder itself, as before.
-3. Otherwise, for an installed package (`pip` or `pipx`), your user data folder:
-
-| | Home folder |
-|---|---|
-| macOS | `~/Library/Application Support/sellbird` |
-| Windows | `%APPDATA%\sellbird` |
-| Linux | `~/.local/share/sellbird` (or `$XDG_DATA_HOME/sellbird`) |
-
-Inside it are `sellbird.yaml` (and `sellbird.local.yaml` once you train), `.env`,
-`prompts/` and `skills/`, all yours to edit. An installed package copies the defaults in on
-first run and never overwrites them, so your edits survive upgrades. `data/` holds the
-database, the logs and the dashboard token.
-
-## Documentation
-
-| Guide | What's in it |
-|---|---|
-| [How Sellbird works](docs/how-it-works.md) | The heartbeat loop, the subscription budget, project structure and the ideas behind it |
-| [Signals and the prospecting pipeline](docs/signals-and-pipeline.md) | The 29 signals, cohorts, and the discover, profile, enrich and verify stages |
-| [Skills and sub-agents](docs/skills-and-agents.md) | The editable sales playbooks and which agent uses which |
-| [Approval and sending](docs/approval-and-sending.md) | The Outbox, autopilot, office hours and email signatures |
-| [The dashboard and the data](docs/dashboard.md) | Every screen, how sign-in works, and how the data is stored |
-| [Configuration and commands](docs/configuration.md) | `.env`, `sellbird.yaml` and every command |
-| [Extensions](docs/extensions.md) | Adding routes, heartbeat steps and commands from a separate package |
-| [Using a ChatGPT plan (Codex)](docs/codex.md) | Running on Codex instead of Claude |
-| [Sellbird inside your agent app](docs/agent-app.md) | Connecting your agent, cards in the chat, and the dashboard in its side panel |
-| [Inbound leads](docs/inbound-leads.md) · [Texting](docs/texting.md) · [Mentions](docs/mentions.md) · [Social](docs/social.md) · [Events](docs/events.md) | Leads from your forms, consent-first texts, brand mentions, social playbooks and webhooks |
-| [Legal and deliverability](docs/deliverability.md) | The rules you're sending under, and warmup |
-| [Microsoft 365](docs/microsoft365.md) · [Precleared](docs/precleared.md) | Provider setup guides |
-| [Docker](docs/docker.md) · [Troubleshooting](docs/troubleshooting.md) · [Roadmap](docs/roadmap.md) | Running, fixing and what's next |
-
-## Contributing
-
-Pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: it covers keeping real contact data out of the repo, test email, signing off your commits, and the one-time [Contributor License Agreement](CLA.md). Found a security problem? Follow [SECURITY.md](SECURITY.md) instead of opening an issue.
-
-See [CHANGELOG.md](CHANGELOG.md) for what changed in each release, and [follow @sellbirdagent on X](https://x.com/sellbirdagent) to hear about new ones first.
-
-## License
-
-Sellbird is licensed under the [GNU Affero General Public License v3.0](LICENSE). Harvey releases up to 0.3.x were released under MIT, and that code keeps its MIT notice in [NOTICE](NOTICE).
+- Mailbox warmup: [TrulyInbox](https://trulyinbox.com/?via=sellbird) (affiliate link).
+- Address verification: [Reoon](https://www.reoon.com/email-verifier/) and [ZeroBounce](https://www.zerobounce.net/members/signup).
+- Optional upstream discovery/contact services: [DataForSEO](https://app.dataforseo.com/register) and [Hunter](https://hunter.io/users/sign_up).
 
 TrulyInbox links in this project are affiliate links: the maintainer may earn a commission, at no extra cost to you.
+
+## Quality status
+
+The latest performance audit and before/after measurements are in [PERFORMANCE_AUDIT_REPORT.md](PERFORMANCE_AUDIT_REPORT.md); its pre-change capture is preserved in [PERFORMANCE_AUDIT_BASELINE.md](PERFORMANCE_AUDIT_BASELINE.md). Automated and local workflow results are recorded in [TEST_REPORT.md](TEST_REPORT.md) and [OFFLINE_ACCEPTANCE_RESULTS.md](OFFLINE_ACCEPTANCE_RESULTS.md). The current 8/8 local workflow run used a Python socket guard, but Windows denied OS firewall isolation; full disconnected acceptance remains unverified.
+
+See [cost statement](COST_STATEMENT.md) for recurring inference costs, [technical documentation](docs/TECHNICAL_DOCUMENTATION.md), [license inventory](MODEL_AND_DEPENDENCY_LICENSES.md), and [hardware notes](HARDWARE_REQUIREMENTS.md).

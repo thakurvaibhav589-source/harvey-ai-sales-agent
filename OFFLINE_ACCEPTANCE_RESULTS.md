@@ -1,0 +1,38 @@
+﻿# Meridian Offline Acceptance Results
+
+Generated: 2026-12-12T16:42:46.644101+00:00
+
+## Acceptance scope and Windows runner attempt
+
+This run executed all eight workflow types with real local Qwen3 under the Python process's non-loopback DNS/socket guard, plus cached embedding and temporary SQLite checks. It did **not** block network access for the separate Ollama process at the OS level, so this is not a complete disconnected acceptance.
+
+The PowerShell runner scripts/run_offline_acceptance.ps1 has since been corrected (GpoBoolean profile restoration type fix; firewall profile enabled before rule creation) and was run unelevated, correctly exiting 5 before making changes.
+On a prior administrator-invoked attempt, three temporary executable-scoped outbound block rules were created and verified active, yet the external socket probe to 1.1.1.1:443 still returned connected, while Ollama loopback returned HTTP 200.
+All three temporary rules were removed and firewall profile states restored in finally. No application workflows executed under verified external isolation.
+Full disconnected acceptance remains **NOT VERIFIED** until an administrator can confirm that Windows Firewall outbound block rules are enforced on this host.
+| Workflow | Input | Expected result | Actual result | Status | Model | Execution time | Completed at (UTC) | Evidence |
+|---|---|---|---|---|---|---:|---|---|
+| Business profile | Business profile fields saved to temporary SQLite acceptance DB | Structured JSON based on saved business data; analysis persisted | {"industry": "Business software", "offerings": "Appointment scheduling", "value_proposition": "Reduce manual booking work", "target_market": "Independent clinics", "challenges": "Phone-based scheduling", "sales_positioning": "Evidence-led workflow", "company_name": "Northstar Demo", "summary": "Northstar Demo helps independent clinics reduce manual booking work with appointment scheduling.", "cust | PASS | qwen3:4b | 14061 ms | 2026-12-12T16:41:23+00:00 | analysis row queried below |
+| Product-specific ICP | ClinicFlow product fields | Product 1 ICP stored with its product id | Two distinct ICPs generated; both product ids verified separately | PASS | qwen3:4b and qwen3:4b | 7724 ms + 7565 ms | 2026-12-12T16:41:32+00:00 ; 2026-12-12T16:41:41+00:00 | SQLite icps table contains separate product_id rows for ClinicFlow and FactoryFlow |
+| Stored prospect research | Prospect 1 stored evidence excerpt and URL; no fresh web request | JSON synthesis identifies unverified synthetic excerpt, missing fields, and original source URL | {"verified_facts": [], "unverified_information": ["Synthetic saved evidence: the clinic reports manual booking work and is evaluating scheduling improvements."], "missing_information": ["Specific scheduling improvements being evaluated"], "sources": [{"url": "https://source.example.invalid/clinic", "supported_fact": "Synthetic saved evidence: the clinic reports manual booking work and is evaluatin | PASS | qwen3:4b | 10448 ms | 2026-12-12T16:41:53+00:00 | analysis row queried below |
+| Buying-signal classification | Prospect 1 stored evidence excerpt and URL; no fresh web request | Only supported signals are returned and marked unverified | [] | PASS | qwen3:4b | 8817 ms | 2026-12-12T16:42:03+00:00 | analysis row queried below |
+| Problem statements | Prospect 1 stored evidence excerpt and URL; no fresh web request | Potential statements separated from source facts | [{"statement": "Clinic reports manual booking work and is evaluating scheduling improvements", "evidence_urls": ["https://source.example.invalid/clinic"], "confidence": 1, "supporting_evidence": [{"url": "https://source.example.invalid/clinic", "excerpt": "Synthetic saved evidence: the clinic reports manual booking work and is evaluating scheduling improvements.", "verified": false}], "evidence_st | PASS | qwen3:4b | 4785 ms | 2026-12-12T16:42:09+00:00 | analysis row queried below |
+| Personalized email | Prospect 1 stored evidence excerpt and URL; no fresh web request | Draft cites stored excerpt tentatively | {"subject": "ClinicFlow: Streamlining scheduling for Northstar Clinic", "body": "Hi Taylor,\n\nI noticed Northstar Clinic is evaluating scheduling improvements. Would you be open to a brief demo to see how ClinicFlow could streamline your appointment scheduling?", "evidence_used": ["Synthetic saved evidence: the clinic reports manual booking work and is evaluating scheduling improvements."], "miss | PASS | qwen3:4b | 10092 ms | 2026-12-12T16:42:21+00:00 | analysis row queried below |
+| Prospect scoring | Stored product ICP terms and prospect evidence | Deterministic component scores and explanation persisted | {'method': 'Deterministic rules-based score; not an AI prediction.', 'icp_fit': 67, 'buying_intent': 0, 'business_relevance': 0, 'evidence_quality': 0, 'overall': 23, 'priority': 'low', 'factor_breakdown': [{'key': 'icp_fit', 'score': 67, 'weight': 0.35, 'weighted_points': 23.4}, {'key': 'buying_intent', 'score': 0, 'weight': 0.25, 'weighted_points': 0.0}, {'key': 'business_relevance', 'score': 0, | PASS | deterministic rubric | 41 ms | 2026-12-12T16:42:21+00:00 | provider must be deterministic rubric |
+| Reply classification | Synthetic reply and selected ClinicFlow business context | JSON category, explanation, confidence; Ollama analysis persisted | {   "category": "Needs more information",   "explanation": "Prospect asks for scheduling improvements details, indicating need for product specifics beyond current context.",   "confidence": 0.9 } | PASS | qwen3:4b | 4464 ms | 2026-12-12T16:42:27+00:00 | analysis row queried below |
+
+Each workflow row records local functional execution only: real Ollama response except deterministic scoring, plus persistence checks. PASS rows here do not certify OS-level network disconnection. Fresh public web research and OSM discovery are excluded; saved synthetic evidence is used.
+
+## Captured local inference log evidence
+
+```text
+provider=ollama endpoint=http://127.0.0.1:11434 model=qwen3:4b task=business_profile duration_ms=14061 request_ms=14439 load_ms=9121 prompt_tokens=180 output_tokens=49 success=true attempts=1
+provider=ollama endpoint=http://127.0.0.1:11434 model=qwen3:4b task=icp duration_ms=7724 request_ms=8115 load_ms=18 prompt_tokens=314 output_tokens=86 success=true attempts=1
+provider=ollama endpoint=http://127.0.0.1:11434 model=qwen3:4b task=icp duration_ms=7565 request_ms=7961 load_ms=16 prompt_tokens=312 output_tokens=82 success=true attempts=1
+provider=ollama endpoint=http://127.0.0.1:11434 model=qwen3:4b task=prospect_research duration_ms=10448 request_ms=10858 load_ms=12 prompt_tokens=646 output_tokens=111 success=true attempts=1
+provider=ollama endpoint=http://127.0.0.1:11434 model=qwen3:4b task=buying_signals duration_ms=8817 request_ms=9234 load_ms=14 prompt_tokens=632 output_tokens=100 success=true attempts=1
+provider=ollama endpoint=http://127.0.0.1:11434 model=qwen3:4b task=problem_statements duration_ms=4785 request_ms=5190 load_ms=16 prompt_tokens=632 output_tokens=50 success=true attempts=1
+provider=ollama endpoint=http://127.0.0.1:11434 model=qwen3:4b task=personalized_email duration_ms=10092 request_ms=10532 load_ms=15 prompt_tokens=681 output_tokens=110 success=true attempts=1
+provider=ollama endpoint=http://127.0.0.1:11434 model=qwen3:4b task=reply_classification duration_ms=4464 request_ms=4876 load_ms=13 prompt_tokens=523 output_tokens=44 success=true attempts=1
+```
+Logs contain only task names, local endpoint/model, timing, token counts, and success/error type; prompts and input data are not logged.

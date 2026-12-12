@@ -1094,13 +1094,12 @@ async def test_mirrors_that_all_hang_raise_instead_of_an_empty_market(monkeypatc
 
 
 @pytest.mark.asyncio
-async def test_overpass_needs_a_coordinate_and_says_so(caplog):
+async def test_overpass_reports_an_unresolved_location_instead_of_zero_results():
     provider = D.OpenStreetMap()
     async with _client(lambda r: httpx.Response(200, json={})) as client:
-        out = await provider.fetch(client, {}, D.DiscoveryQuery(
-            term="roofer", location="Denver, CO"))
-    assert out == []
-    assert "coordinate" in caplog.text.lower()
+        with pytest.raises(RuntimeError, match="Could not locate.*Denver"):
+            await provider.fetch(client, {}, D.DiscoveryQuery(
+                term="roofer", location="Denver, CO"))
 
 
 # ── Geocoding ──

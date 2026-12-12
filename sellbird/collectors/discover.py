@@ -1099,6 +1099,32 @@ class OpenStreetMap(DiscoveryProvider):
         "attorney": ['office=lawyer'],
         "contractor": ['craft=builder', 'office=construction_company'],
         "landscap": ['craft=gardener', 'shop=garden_centre'],
+        "it service": ['office=it'],
+        "it services": ['office=it'],
+        "information technology": ['office=it'],
+        "computer repair": ['craft=computer_repair', 'shop=computer'],
+        "computer service": ['craft=computer_repair', 'shop=computer'],
+        "computer shop": ['shop=computer'],
+        "computer": ['shop=computer'],
+        "repair shop": ['craft=computer_repair', 'shop=computer'],
+        "accountant": ['office=accountant'],
+        "accounting": ['office=accountant'],
+        "marketing agency": ['office=advertising_agency'],
+        "advertising": ['office=advertising_agency'],
+        "real estate": ['office=estate_agent'],
+        "estate agent": ['office=estate_agent'],
+        "insurance": ['office=insurance'],
+        "architect": ['office=architect'],
+        "engineering": ['office=engineer'],
+        "veterinar": ['amenity=veterinary'],
+        "pharmacy": ['amenity=pharmacy'],
+        "clinic": ['amenity=clinic'],
+        "restaurant": ['amenity=restaurant'],
+        "bakery": ['shop=bakery'],
+        "grocery": ['shop=supermarket', 'shop=convenience'],
+        "salon": ['shop=hairdresser', 'shop=beauty'],
+        "auto repair": ['shop=car_repair'],
+        "car repair": ['shop=car_repair'],
         # Spanish terms
         "ferreter": ['shop=hardware', 'shop=doityourself'],
         "supermercado": ['shop=supermarket'],
@@ -1136,9 +1162,10 @@ class OpenStreetMap(DiscoveryProvider):
 
     async def fetch(self, client, env, query):
         if not query.coordinate:
-            logger.warning("osm: no coordinate for %r — Overpass needs a "
-                           "lat,lng,radius to search", query.keyword())
-            return []
+            raise RuntimeError(
+                f"Could not locate {query.location!r}; no map search was run. "
+                "Check the city or include its state/region and country."
+            )
         tags = self._tags(query.term)
         if not tags:
             raise RuntimeError(
