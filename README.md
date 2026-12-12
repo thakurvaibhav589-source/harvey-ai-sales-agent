@@ -1,8 +1,8 @@
-# Meridian
+# Harvey AI Sales Agent
 
-**Meridian is a local-first, multi-product AI sales intelligence workspace.** It takes you from business context and product-specific customer profiles through prospect discovery, sourced research, explainable prioritization, tailored outreach, and reply classification. The standalone dashboard opens directly in your browser; it does not expose Sellbird's developer UI or API documentation.
+**Harvey AI Sales Agent is the submitted project; Meridian is its user-facing local-first, multi-product AI sales intelligence application layer.** It takes you from business context and product-specific customer profiles through prospect discovery, sourced research, explainable prioritization, tailored outreach, and reply classification. The standalone Meridian dashboard opens directly in your browser; it does not expose Sellbird's developer UI or API documentation.
 
-## Start the Meridian dashboard
+## Start the Harvey AI Sales Agent (Meridian) dashboard
 
 Requirements: Python 3.11+, [Ollama](https://ollama.com/download), and internet access for the initial package/model downloads and optional public business research.
 
@@ -49,9 +49,9 @@ Copy `.env.example` to `.env` if you need settings. Meridian uses `MERIDIAN_OLLA
 - [Offline acceptance procedure](OFFLINE_ACCEPTANCE_TEST.md)
 - [Latest offline acceptance results](OFFLINE_ACCEPTANCE_RESULTS.md)
 
-## Project and attribution
+## Project identity and attribution
 
-Meridian is the independent product layer in this Harvey starting repository. It reuses the repository's public-network-safe research transport, SQLite state machinery, and OpenStreetMap discovery code where useful. The existing `sellbird/`, `harvey/`, `LICENSE`, `NOTICE`, and upstream docs remain in the checkout. The original upstream license applies to copied code; Meridian changes and additions are distributed within that licensing context. See [Technical documentation](docs/TECHNICAL_DOCUMENTATION.md), [audit](AUDIT_REPORT.md), [model and dependency licenses](MODEL_AND_DEPENDENCY_LICENSES.md), [hardware guide](HARDWARE_REQUIREMENTS.md), and the [offline acceptance procedure](OFFLINE_ACCEPTANCE_TEST.md).
+Harvey AI Sales Agent is the submission and repository identity. Meridian is the independent product layer and the actual local dashboard included in this Harvey starting repository; its Python package, launcher, settings, database names, and UI intentionally retain the `meridian` name. It reuses the repository's public-network-safe research transport, SQLite state machinery, and OpenStreetMap discovery code where useful. The existing `sellbird/`, `harvey/`, `LICENSE`, `NOTICE`, and upstream docs remain in the checkout. The original upstream license applies to copied code; Meridian changes and additions are distributed within that licensing context. See [Technical documentation](docs/TECHNICAL_DOCUMENTATION.md), [audit](AUDIT_REPORT.md), [model and dependency licenses](MODEL_AND_DEPENDENCY_LICENSES.md), [hardware guide](HARDWARE_REQUIREMENTS.md), and the [offline acceptance procedure](OFFLINE_ACCEPTANCE_TEST.md).
 
 The upstream project retains its existing recommended-service links for Sellbird users. Meridian does not require these services:
 
